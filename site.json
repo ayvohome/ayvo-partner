@@ -1,0 +1,27 @@
+{
+  "name": "partner.ayvo-home.eu",
+  "files": {
+    "/": "partner.html",
+    "/partner": "partner.html",
+    "/assets/favicon.svg": "assets/favicon.svg",
+    "/site.css": "site/site.css",
+    "/partner.css": "site/partner.css",
+    "/theme.js": "site/theme.js",
+    "/site.js": "site/site.js",
+    "/assets/logo-hell.svg": "assets/logo-hell.svg",
+    "/assets/logo.svg": "assets/logo.svg",
+    "/assets/geist.svg": "assets/geist.svg"
+  },
+  "parts": {
+    "KOPF": "site/kopf.html",
+    "FUSS": "site/fuss.html"
+  },
+  "values": {
+    "SITE": "https://ayvo-home.eu",
+    "HOME": "https://ayvo-home.eu/",
+    "TEAM": "https://team.ayvo-home.eu",
+    "PARTNER": "https://partner.ayvo-home.eu/",
+    "SHOP": "https://shop.ayvo-home.eu",
+    "EMAIL": "co-founder@ayvo-home.eu"
+  }
+}
