@@ -1,0 +1,78 @@
+/* =====================================================================
+   Ayvo Partner – Ergänzungen zu site.css (gleiches Design wie ayvo-home.eu)
+   ===================================================================== */
+.brand{gap:10px}
+.brand-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+
+/* Persönliche Einladung */
+.invite-wrap{max-width:1400px;margin:18px auto 0;padding:0 16px}
+.invite-card{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:28px;background:var(--surface);border:1px solid var(--line)}
+.invite-av{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--cta);color:#fff;font-weight:900;font-size:24px;box-shadow:0 4px 0 var(--edge);transform:rotate(-6deg)}
+.invite-title{font-weight:900;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em}
+.invite-text{color:var(--mute);margin-top:4px}
+@media (max-width:560px){.invite-card{align-items:flex-start;padding:18px}}
+
+/* Eckdaten: 4 große Zahlen */
+.sec-terms{padding-top:clamp(56px,7vw,90px)}
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.term{display:flex;flex-direction:column;gap:8px;padding:28px 26px;border-radius:var(--r);background:var(--surface)}
+.term strong{font-size:clamp(40px,5vw,64px);font-weight:900;letter-spacing:-.05em;line-height:.95}
+.term span{color:var(--mute);font-weight:600;font-size:15px}
+.term.t0{background:var(--blue);color:var(--ink-dark)}
+.term.t0 span{color:#10213f}
+@media (max-width:900px){.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:340px){.terms{grid-template-columns:1fr}}
+
+#ayvo .demo{margin-top:18px}
+.demo-hint{text-align:center;color:var(--mute);font-size:14px;margin-top:14px}
+.apply-contact{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:22px;font-weight:600;color:var(--ink2)}
+.apply-contact .ic{color:var(--accent)}
+
+/* ---------- Admin: Einladungslinks + Bewerbungen ---------- */
+.inv-new{display:grid;grid-template-columns:1.2fr 1fr 1.4fr auto;gap:12px;align-items:end}
+@media (max-width:1000px){.inv-new{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.inv-new{grid-template-columns:1fr}}
+.inv-link{display:flex;align-items:center;gap:8px;min-width:0}
+.inv-link code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--ink2)}
+.icon-btn.sm{width:40px;height:40px}
+.icon-btn .ic{width:20px;height:20px}
+.num-cell{font-variant-numeric:tabular-nums;font-weight:800}
+.app-card{display:flex;flex-direction:column;gap:12px}
+.app-head{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.app-head h3{font-size:19px;font-weight:800}
+.app-head .meta-line{color:var(--mute);font-size:13.5px;margin-top:2px}
+.app-head .spacer{flex:1}
+.app-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14.5px}
+.app-grid dt{color:var(--mute)}
+.app-grid dd{margin:0;word-break:break-word}
+.app-msg{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:14.5px}
+.app-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.app-tools .field{flex:1;min-width:220px}
+.app-tools .field textarea{min-height:54px;height:54px}
+.app-list{display:flex;flex-direction:column;gap:12px}
+.field select.small{min-height:44px;padding:8px 40px 8px 14px;background-position:calc(100% - 22px) 19px,calc(100% - 16px) 19px}
+.st-new{color:var(--accent)}
+.log li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.log li:last-child{border-bottom:0}
+.log time{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.log{list-style:none;margin:0;padding:0}
+
+/* ---------- Infos: Gerät, Konditionen, Kontakt (v1.1) ---------- */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0}
+.specs>div{padding:22px 24px;border-radius:var(--r);background:var(--surface)}
+.specs dt{color:var(--mute);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.specs dd{margin:8px 0 0;font-weight:800;font-size:18px;letter-spacing:-.01em}
+@media (max-width:900px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.specs{grid-template-columns:1fr}}
+.cond{background:var(--surface);border-radius:var(--rbig);padding:clamp(10px,2vw,20px) clamp(18px,3vw,36px)}
+.cond-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.6fr);gap:6px 24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.cond-row:last-child{border-bottom:0}
+.cond-label{font-weight:800}
+.cond-value{font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:-.03em;color:var(--accent)}
+.cond-text{color:var(--mute);font-size:15px}
+@media (max-width:760px){.cond-row{grid-template-columns:1fr auto}.cond-text{grid-column:1 / -1}}
+.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.contact-actions .btn{min-width:240px;justify-content:center}
+.contact-mail{color:var(--mute);font-weight:600;margin-top:-4px;word-break:break-all}
+.contact-card .apply-contact{flex-wrap:nowrap;align-items:flex-start}
+.contact-card .apply-contact .ic{flex:none;margin-top:3px}
