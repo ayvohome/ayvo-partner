@@ -13,14 +13,35 @@ const CSP = "default-src 'self'; img-src 'self' data: https://cdn.discordapp.com
 const read = (name) => readFileSync(new URL(`./public/${name}`, import.meta.url));
 
 /** %KOPF%, %FUSS% und die Adressen aus site.json einsetzen. Kopf und Fuß zuerst, sie enthalten selbst Platzhalter. */
-function page(name) {
-  let html = String(read(name));
+function page(name, live = {}) {
+  let html = String(read(name)).replaceAll('\r\n', '\n');
+  // Texte aus dem Panel auf websites.ayvo-home.eu: n-te Stelle ab <main> mit genau diesem Inhalt ersetzen, von hinten nach vorn
+  for (const b of [...(live.pages?.[name] ?? [])].reverse()) {
+    const needle = `>${b.from}</${b.tag}>`;
+    let at = html.indexOf('<main');
+    for (let i = 0; i < b.n; i++) at = html.indexOf(needle, at + 1);
+    if (at > 0) html = `${html.slice(0, at)}>${b.to}</${b.tag}>${html.slice(at + needle.length)}`;
+  }
+  if (live.notice) html = html.replace('</header>\n<main', () => `</header>\n${live.notice}<main`);
   for (const [key, file] of Object.entries(site.parts ?? {})) html = html.replaceAll(`%${key}%`, () => String(read(file)));
-  for (const [key, value] of Object.entries(site.values ?? {})) html = html.replaceAll(`%${key}%`, () => value);
+  for (const [key, value] of Object.entries({ ...site.values, ...(live.email && { EMAIL: live.email }) })) html = html.replaceAll(`%${key}%`, () => value);
   return Buffer.from(html);
 }
 // Alles einmal beim Start laden: Fehlt eine Datei, startet der Container nicht und die bisherige Version läuft weiter.
 const files = new Map(Object.entries(site.files).map(([path, name]) => [path, { type: MIME[extname(name)], body: extname(name) === '.html' ? page(name) : read(name) }]));
+// Änderungen aus dem Panel jede Minute beim Bot abholen. Ist er nicht erreichbar, bleibt der letzte Stand stehen.
+let last = '';
+async function refresh() {
+  try {
+    const r = await fetch(new URL('/api/site/inhalte?seite=partner', bot), { headers: { 'x-forwarded-host': 'ayvo-home.eu' }, signal: AbortSignal.timeout(8000) });
+    const text = r.ok ? await r.text() : last;
+    if (text === last) return;
+    const live = JSON.parse(text);
+    for (const [path, name] of Object.entries(site.files)) if (extname(name) === '.html') files.get(path).body = page(name, live);
+    last = text;
+  } catch (e) { console.log(`Inhalte nicht abgeholt: ${e.message}`); }
+}
+refresh(); setInterval(refresh, 60_000).unref();
 const patterns = (site.patterns ?? []).map(([re, path]) => [new RegExp(re), files.get(path)]);
 for (const [re, f] of patterns) if (!f) throw new Error(`site.json: Muster ${re} zeigt auf keine Datei`);
 const find = (path) => files.get(path) ?? patterns.find(([re]) => re.test(path))?.[1];
