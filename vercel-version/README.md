@@ -1,4 +1,4 @@
-# Ayvo Partnerprogramm-Website (v1.1.1)
+# Ayvo Partnerprogramm-Website (v1.2.0)
 
 Eigenständige Version für Vercel, mit eigenem Admin-Menü. Die Dateien im Hauptordner dieses Repositorys (partner.ayvo-home.eu am Ayvo-Bot) sind davon unabhängig und unverändert.
 
@@ -18,6 +18,10 @@ Live: https://ayvo-partner.vercel.app – Admin: /admin
 - `ADMIN_PASSWORD_HASH` – Hash vom Admin-Passwort, Pflicht für den Login.
 - `TRUST_PROXY=1` – nur setzen, wenn ein eigener Proxy (Caddy, Nginx) davor läuft. Auf Vercel nicht nötig.
 - `BLOB_READ_WRITE_TOKEN` – setzt Vercel automatisch, wenn der Blob-Speicher verbunden ist.
+- `AYVO_PANEL_KEY` – öffentlicher Schlüssel vom Ayvo Panel (freiwillig, mehrere mit Komma). Leer = Verbindung aus.
+
+## Zentrales Ayvo Panel (neu in 1.2)
+Bewerbungen, Einladungslinks und Texte lassen sich auch über https://ayvo-panel.vercel.app bearbeiten, beide arbeiten mit denselben Daten. Jede Anfrage ist unterschrieben und gilt einmal für 60 Sekunden. Was erlaubt ist, steht fest in `src/zentral.js`.
 
 ## Lokal starten / prüfen
     npm install

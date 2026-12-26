@@ -4,7 +4,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { handle } = require('./src/app');
+const handle = require('./src/zentral');
 
 const PORT = Number(process.env.PORT) || 8095;
 const PUB = path.join(__dirname, 'public');
